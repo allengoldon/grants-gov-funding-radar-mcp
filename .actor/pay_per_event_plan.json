@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "currency": "USD",
+  "pricingModel": "PAY_PER_EVENT",
+  "events": [
+    {
+      "eventName": "apify-actor-start",
+      "title": "Actor Run Start",
+      "description": "Charged once when a Grants.gov & USASpending Funding Radar run initializes.",
+      "priceUsd": 0.005,
+      "priceMicroUsd": 5000
+    },
+    {
+      "eventName": "funding-source-query",
+      "title": "Official Federal Funding API Page Query",
+      "description": "Charged per official Grants.gov search2 or USASpending spending_by_award API page queried.",
+      "priceUsd": 0.01,
+      "priceMicroUsd": 10000
+    },
+    {
+      "eventName": "opportunity-detail-enriched",
+      "title": "Grants.gov Opportunity Detail Enriched",
+      "description": "Charged per Grants.gov fetchOpportunity detail payload retrieved for award floor/ceiling and eligibility enrichment.",
+      "priceUsd": 0.004,
+      "priceMicroUsd": 4000
+    },
+    {
+      "eventName": "funding-record-emitted",
+      "title": "Scored Federal Funding Record Emitted",
+      "description": "Charged per deduplicated, scored, Zero-PII funding opportunity or benchmark award emitted to output.",
+      "priceUsd": 0.003,
+      "priceMicroUsd": 3000
+    }
+  ]
+}

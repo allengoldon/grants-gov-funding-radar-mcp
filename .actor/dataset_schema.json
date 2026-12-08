@@ -1,0 +1,108 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Federal Research Grants & Award Benchmarks",
+      "transformation": {
+        "fields": [
+          "priority_score",
+          "deadline_urgency_score",
+          "relevance_match_score",
+          "urgency_tier",
+          "source",
+          "opportunity_id",
+          "opportunity_number",
+          "title",
+          "agency_code",
+          "agency_name",
+          "opp_status",
+          "award_floor_usd",
+          "award_ceiling_usd",
+          "close_date",
+          "days_until_deadline",
+          "eligibility_categories",
+          "matched_keywords",
+          "official_url"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "priority_score": {
+            "label": "Priority Score",
+            "format": "number"
+          },
+          "deadline_urgency_score": {
+            "label": "Urgency (0-100)",
+            "format": "number"
+          },
+          "relevance_match_score": {
+            "label": "Match (0-100)",
+            "format": "number"
+          },
+          "urgency_tier": {
+            "label": "Urgency Tier",
+            "format": "text"
+          },
+          "source": {
+            "label": "Source",
+            "format": "text"
+          },
+          "opportunity_id": {
+            "label": "Record ID",
+            "format": "text"
+          },
+          "opportunity_number": {
+            "label": "Funding / Award No.",
+            "format": "text"
+          },
+          "title": {
+            "label": "Opportunity / Award Title",
+            "format": "text"
+          },
+          "agency_code": {
+            "label": "Agency Code",
+            "format": "text"
+          },
+          "agency_name": {
+            "label": "Federal Agency",
+            "format": "text"
+          },
+          "opp_status": {
+            "label": "Status",
+            "format": "text"
+          },
+          "award_floor_usd": {
+            "label": "Floor / Min (USD)",
+            "format": "number"
+          },
+          "award_ceiling_usd": {
+            "label": "Ceiling / Award (USD)",
+            "format": "number"
+          },
+          "close_date": {
+            "label": "Close / End Date (UTC)",
+            "format": "text"
+          },
+          "days_until_deadline": {
+            "label": "Days Left",
+            "format": "number"
+          },
+          "eligibility_categories": {
+            "label": "Eligible Applicants",
+            "format": "array"
+          },
+          "matched_keywords": {
+            "label": "Matched Keywords",
+            "format": "array"
+          },
+          "official_url": {
+            "label": "Official Portal",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

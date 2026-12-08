@@ -1,0 +1,17 @@
+{
+  "actorSpecification": 1,
+  "name": "grants-gov-funding-radar-mcp",
+  "title": "US Grants.gov & USASpending Federal Funding Radar MCP",
+  "description": "Monitor live US federal R&D grants, SBIR/STTR solicitations, and historical award benchmarks from official Grants.gov (search2 + fetchOpportunity) and USASpending.gov APIs with deadline urgency & match scoring, Zero-PII scrubbing, Markdown briefs, and MCP Server support.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "python-start"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

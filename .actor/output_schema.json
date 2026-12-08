@@ -1,0 +1,22 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "US Grants.gov & USASpending Federal Funding Radar Output",
+  "type": "object",
+  "properties": {
+    "summary": {
+      "type": "string",
+      "title": "Run Summary (JSON)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+    },
+    "brief": {
+      "type": "string",
+      "title": "Executive Funding Brief (Markdown)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/GRANTS_FUNDING_BRIEF.md"
+    },
+    "opportunities": {
+      "type": "string",
+      "title": "Scored Federal Funding Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

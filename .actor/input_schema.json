@@ -1,0 +1,161 @@
+{
+  "title": "US Grants.gov & USASpending Federal Funding Radar Input",
+  "description": "Configure research keywords, target federal agencies (NIH, NSF, DOE, DOD, NASA, EPA), applicant eligibility categories, award floor/ceiling thresholds, and deadline windows for Grants.gov and USASpending.gov.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "query": {
+      "title": "Primary Research / Funding Query",
+      "type": "string",
+      "description": "Primary search term sent to Grants.gov search2 and USASpending spending_by_award APIs (for example: artificial intelligence, clean energy, cancer, battery, quantum).",
+      "editor": "textfield",
+      "default": "artificial intelligence",
+      "prefill": "artificial intelligence"
+    },
+    "keywords": {
+      "title": "Additional Keywords",
+      "type": "array",
+      "description": "Optional list of additional keywords OR-matched across titles, descriptions, agencies, and CFDA program titles.",
+      "editor": "stringList",
+      "default": [
+        "artificial intelligence",
+        "clean energy",
+        "biomedical"
+      ],
+      "prefill": [
+        "artificial intelligence",
+        "clean energy",
+        "biomedical"
+      ]
+    },
+    "sources": {
+      "title": "Official Funding Sources",
+      "type": "array",
+      "description": "Official US government APIs to query. Supported values: grants_gov (active & forecasted Grants.gov solicitations) and usaspending (USASpending.gov historical federal grant benchmarks).",
+      "editor": "stringList",
+      "default": [
+        "grants_gov",
+        "usaspending"
+      ],
+      "prefill": [
+        "grants_gov",
+        "usaspending"
+      ]
+    },
+    "agencies": {
+      "title": "Federal Agency Filter (Optional)",
+      "type": "array",
+      "description": "Optional agency shortcuts or Grants.gov codes (for example: NIH, NSF, DOE, DOD, NASA, EPA, HHS, USDA, DOC, DHS). Leave empty to search across all federal agencies.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "eligibilities": {
+      "title": "Applicant Eligibility Categories (Optional)",
+      "type": "array",
+      "description": "Optional eligibility categories: university (or higher_education), nonprofit, small_business, for_profit, state_local, tribal, or official Grants.gov 2-digit codes (06, 20, 12, 13, 23, 22). Leave empty for all applicant types.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "oppStatuses": {
+      "title": "Grants.gov Opportunity Statuses",
+      "type": "array",
+      "description": "Grants.gov solicitation lifecycle statuses to include: posted, forecasted, closed, archived.",
+      "editor": "stringList",
+      "default": [
+        "posted",
+        "forecasted"
+      ],
+      "prefill": [
+        "posted",
+        "forecasted"
+      ]
+    },
+    "minAwardFloor": {
+      "title": "Minimum Award Floor (USD)",
+      "type": "integer",
+      "description": "Minimum award floor or historical award amount in USD (0 disables the floor filter and retains opportunities with undisclosed ceilings/floors).",
+      "editor": "number",
+      "default": 0,
+      "minimum": 0
+    },
+    "maxAwardCeiling": {
+      "title": "Maximum Award Ceiling (USD)",
+      "type": "integer",
+      "description": "Optional upper bound on award ceiling or historical award amount in USD (0 disables the upper bound).",
+      "editor": "number",
+      "default": 0,
+      "minimum": 0
+    },
+    "maxDaysUntilDeadline": {
+      "title": "Max Days Until Deadline (0 = No Limit)",
+      "type": "integer",
+      "description": "Optional deadline countdown cap in days (for example: 60 returns opportunities closing within 60 days; 0 disables the cap).",
+      "editor": "number",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 3650
+    },
+    "onlyOpen": {
+      "title": "Only Open Solicitations (Grants.gov)",
+      "type": "boolean",
+      "description": "When enabled, excludes Grants.gov closed/archived notices and solicitations whose close date has already passed (USASpending benchmark awards remain available when enabled in sources).",
+      "editor": "checkbox",
+      "default": true
+    },
+    "enrichOpportunityDetails": {
+      "title": "Enrich Grants.gov Details (fetchOpportunity)",
+      "type": "boolean",
+      "description": "Fetches detailed award floor/ceiling, CFDA titles, applicant eligibility, and cleaned synopsis descriptions from api.grants.gov/v1/api/fetchOpportunity.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "maxDetailFetches": {
+      "title": "Max Grants.gov Detail Fetches",
+      "type": "integer",
+      "description": "Maximum number of Grants.gov opportunities enriched via fetchOpportunity per run (0-50).",
+      "editor": "number",
+      "default": 15,
+      "minimum": 0,
+      "maximum": 50
+    },
+    "maxPagesPerSource": {
+      "title": "Max API Pages Per Source",
+      "type": "integer",
+      "description": "Upper limit on paginated API requests per official source (1-10).",
+      "editor": "number",
+      "default": 2,
+      "minimum": 1,
+      "maximum": 10
+    },
+    "usaspendingLookbackDays": {
+      "title": "USASpending Lookback Window (Days)",
+      "type": "integer",
+      "description": "Lookback window in days for USASpending.gov federal grant benchmark awards (7-1825).",
+      "editor": "number",
+      "default": 365,
+      "minimum": 7,
+      "maximum": 1825
+    },
+    "maxOutputItems": {
+      "title": "Max Output Funding Records",
+      "type": "integer",
+      "description": "Maximum number of ranked, deduplicated federal funding records to emit to the dataset (1-200).",
+      "editor": "number",
+      "default": 20,
+      "prefill": 20,
+      "minimum": 1,
+      "maximum": 200
+    },
+    "maxBudgetCents": {
+      "title": "Optional Budget Cap (USD Cents)",
+      "type": "integer",
+      "description": "Optional soft budget cap in US cents (for example: 25 means $0.25). Leave at 0 to inherit Apify platform spending limits.",
+      "editor": "number",
+      "default": 0,
+      "minimum": 0
+    }
+  },
+  "required": []
+}
