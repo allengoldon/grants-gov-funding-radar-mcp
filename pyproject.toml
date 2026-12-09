@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "grants-gov-funding-radar-mcp"
+version = "0.1.0"
+description = "US Grants.gov and USASpending.gov federal R&D grant and SBIR/STTR funding radar CLI and JSON-RPC 2.0 MCP server."
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{name = "DevPulse Labs"}]
+keywords = ["mcp", "model-context-protocol", "grants-gov", "usaspending", "sbir", "federal-grants", "apify"]
+dependencies = []
+
+[project.optional-dependencies]
+apify = ["apify>=2.0.0,<5.0.0"]
+
+[project.urls]
+Homepage = "https://github.com/allengoldon/grants-gov-funding-radar-mcp"
+Repository = "https://github.com/allengoldon/grants-gov-funding-radar-mcp"
+
+[project.scripts]
+grants-gov-funding-radar-mcp = "src.main:main"
+grants-gov-funding-radar-mcp-server = "src.mcp_server:run_mcp_stdio"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
