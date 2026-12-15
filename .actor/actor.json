@@ -13,5 +13,14 @@
   "storages": {
     "dataset": "./dataset_schema.json"
   },
-  "dockerfile": "../Dockerfile"
+  "dockerfile": "../Dockerfile",
+  "seoTitle": "US Grants.gov & USASpending Funding Radar MCP",
+  "seoDescription": "Zero-config federal grant MCP querying official Grants.gov and USASpending APIs for SBIR/STTR RFPs, awards, and deadline urgency with no API keys.",
+  "categories": [
+    "MCP_SERVER",
+    "BUSINESS",
+    "AI",
+    "AGENTS"
+  ],
+  "readme": "../README.md"
 }
