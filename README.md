@@ -1,5 +1,7 @@
 # US Grants.gov & USASpending Federal Funding Radar MCP
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-allengoldon-grants-gov-funding-radar-mcp-615ecae1/badge.svg)](https://www.tensorblock.co/mcp/servers/github-allengoldon-grants-gov-funding-radar-mcp-615ecae1)
+
 Monitor live US federal R&D grant solicitations, SBIR/STTR opportunities, and historical federal grant award benchmarks via the official **Grants.gov** (`api.grants.gov/v1/api/search2`, `api.grants.gov/v1/api/fetchOpportunity`) and **USASpending.gov** (`api.usaspending.gov/api/v2/search/spending_by_award/`) JSON APIs from a single Apify Actor, standalone CLI, or **Model Context Protocol (MCP)** stdio server.
 
 > **Run 24×7 Hosted or Upgrade Your Workflow:**
